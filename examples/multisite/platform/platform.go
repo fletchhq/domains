@@ -28,13 +28,13 @@ import (
 
 	"github.com/fletchhq/domains"
 	"github.com/fletchhq/fletch"
-	"github.com/fletchhq/fletch/admin"
 	"github.com/fletchhq/fletch/assets"
 	"github.com/fletchhq/fletch/auth"
 	"github.com/fletchhq/fletch/auth/handoff"
 	"github.com/fletchhq/fletch/auth/rbac"
 	"github.com/fletchhq/fletch/crest"
 	"github.com/fletchhq/fletch/router"
+	"github.com/fletchhq/sight"
 )
 
 // The hosts the platform serves itself.
@@ -175,11 +175,11 @@ func New(cfg Config) (*Platform, error) {
 	if err != nil {
 		return nil, err
 	}
-	panel := admin.New("staff",
-		admin.WithPath("/admin"),
-		admin.WithPolicy(pol),
-		admin.WithLoginURL(p.loginURL(AdminHost, "/admin")),
-		admin.WithSubject(func(_ context.Context, id string) (rbac.Subject, error) {
+	panel := sight.New("staff",
+		sight.WithPath("/admin"),
+		sight.WithPolicy(pol),
+		sight.WithLoginURL(p.loginURL(AdminHost, "/admin")),
+		sight.WithSubject(func(_ context.Context, id string) (rbac.Subject, error) {
 			if u, ok := users[id]; ok && u.Staff {
 				return rbac.Subject{ID: id, Roles: []string{"staff"}, Attrs: map[string]any{"name": u.Name}}, nil
 			}

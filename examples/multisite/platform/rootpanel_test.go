@@ -9,9 +9,9 @@ import (
 	"testing"
 
 	"github.com/fletchhq/fletch"
-	"github.com/fletchhq/fletch/admin"
-	"github.com/fletchhq/fletch/admin/admintest"
 	"github.com/fletchhq/fletch/auth/rbac"
+	"github.com/fletchhq/sight"
+	"github.com/fletchhq/sight/sighttest"
 )
 
 type thing struct {
@@ -25,7 +25,7 @@ type thingRepo struct {
 	next int
 }
 
-func (r *thingRepo) List(_ context.Context, q admin.ListQuery) (admin.Page[thing], error) {
+func (r *thingRepo) List(_ context.Context, q sight.ListQuery) (sight.Page[thing], error) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	var out []thing
@@ -34,7 +34,7 @@ func (r *thingRepo) List(_ context.Context, q admin.ListQuery) (admin.Page[thing
 			out = append(out, t)
 		}
 	}
-	return admin.NewPage(out, q, int64(len(out))), nil
+	return sight.NewPage(out, q, int64(len(out))), nil
 }
 
 func (r *thingRepo) Find(_ context.Context, id string) (thing, error) {
@@ -42,29 +42,29 @@ func (r *thingRepo) Find(_ context.Context, id string) (thing, error) {
 	defer r.mu.Unlock()
 	t, ok := r.rows[id]
 	if !ok {
-		return thing{}, admin.ErrNotFound
+		return thing{}, sight.ErrNotFound
 	}
 	return t, nil
 }
 
-func (r *thingRepo) Create(_ context.Context, ch admin.Changes) (string, error) {
+func (r *thingRepo) Create(_ context.Context, ch sight.Changes) (string, error) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
-	name, _, _ := admin.Change[string](ch, "name")
+	name, _, _ := sight.Change[string](ch, "name")
 	r.next++
 	id := "t" + string(rune('0'+r.next))
 	r.rows[id] = thing{ID: id, Name: name}
 	return id, nil
 }
 
-func (r *thingRepo) Update(_ context.Context, id string, ch admin.Changes) error {
+func (r *thingRepo) Update(_ context.Context, id string, ch sight.Changes) error {
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	t, ok := r.rows[id]
 	if !ok {
-		return admin.ErrNotFound
+		return sight.ErrNotFound
 	}
-	if v, set, _ := admin.Change[string](ch, "name"); set {
+	if v, set, _ := sight.Change[string](ch, "name"); set {
 		t.Name = v
 	}
 	r.rows[id] = t
@@ -75,7 +75,7 @@ func (r *thingRepo) Delete(_ context.Context, id string) error {
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	if _, ok := r.rows[id]; !ok {
-		return admin.ErrNotFound
+		return sight.ErrNotFound
 	}
 	delete(r.rows, id)
 	return nil
@@ -100,15 +100,15 @@ func TestRootPanelOnItsOwnHost(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	panel := admin.New("ops", admin.WithPath("/"), admin.WithPolicy(pol),
-		admin.WithSubject(admintest.Subjects(map[string]rbac.Subject{"ann": {Roles: []string{"staff"}}})))
-	err = panel.Register(admin.NewResource("things", repo).
+	panel := sight.New("ops", sight.WithPath("/"), sight.WithPolicy(pol),
+		sight.WithSubject(sighttest.Subjects(map[string]rbac.Subject{"ann": {Roles: []string{"staff"}}})))
+	err = panel.Register(sight.NewResource("things", repo).
 		Key(func(t *thing) string { return t.ID }).
 		Title(func(t *thing) string { return t.Name }).
-		Fields(admin.Text("name", admin.Get(func(t *thing) string { return t.Name })).Required()).
-		Actions(admin.Action[thing, string, struct{}]("ping", "Ping").
-			Run(func(context.Context, []*thing, struct{}, admin.RunInfo) (admin.Result, error) {
-				return admin.Toast("pong"), nil
+		Fields(sight.Text("name", sight.Get(func(t *thing) string { return t.Name })).Required()).
+		Actions(sight.Action[thing, string, struct{}]("ping", "Ping").
+			Run(func(context.Context, []*thing, struct{}, sight.RunInfo) (sight.Result, error) {
+				return sight.Toast("pong"), nil
 			})))
 	if err != nil {
 		t.Fatal(err)
@@ -117,16 +117,16 @@ func TestRootPanelOnItsOwnHost(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	app := fletch.New(fletch.WithAuth(admintest.Auth()))
+	app := fletch.New(fletch.WithAuth(sighttest.Auth()))
 	app.Use(csrf)
-	if err := fletch.MountAdmin(app, admin.New("other", admin.WithPath("/"), admin.WithPolicy(pol), admin.WithSubject(admintest.Subjects(nil)))); err == nil ||
+	if err := fletch.MountAdmin(app, sight.New("other", sight.WithPath("/"), sight.WithPolicy(pol), sight.WithSubject(sighttest.Subjects(nil)))); err == nil ||
 		!strings.Contains(err.Error(), "a panel at / would cover the app's routes") {
 		t.Fatalf("MountAdmin with WithPath(\"/\"): %v", err)
 	}
 	if err := fletch.MountAdminHost(app, rootAdminHost, panel); err != nil {
 		t.Fatal(err)
 	}
-	ann := admintest.New(t, onHost(rootAdminHost, app.Handler())).As("ann")
+	ann := sighttest.New(t, onHost(rootAdminHost, app.Handler())).As("ann")
 
 	home := ann.Get("/")
 	if home.Status != http.StatusOK {
