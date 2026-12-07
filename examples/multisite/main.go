@@ -20,8 +20,8 @@ import (
 	"os"
 	"time"
 
-	"github.com/fletchhq/domains/examples/multisite/platform"
-	"github.com/fletchhq/domains/memstore"
+	"fletch.page/domains/examples/multisite/platform"
+	"fletch.page/domains/memstore"
 )
 
 func main() {

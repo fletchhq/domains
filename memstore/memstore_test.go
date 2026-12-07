@@ -4,9 +4,9 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/fletchhq/domains"
-	"github.com/fletchhq/domains/domainstest"
-	"github.com/fletchhq/domains/memstore"
+	"fletch.page/domains"
+	"fletch.page/domains/domainstest"
+	"fletch.page/domains/memstore"
 )
 
 func TestConformance(t *testing.T) {

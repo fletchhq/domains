@@ -3,7 +3,7 @@
 Customer-owned domains for Go services: normalization, a cached resolver and middleware, DNS ownership and routing verification, a lifecycle state machine, and an on-demand TLS ask endpoint for Caddy.
 
 ```go
-import "github.com/fletchhq/domains"
+import "fletch.page/domains"
 
 resolver := domains.NewResolver(store)
 
@@ -29,7 +29,7 @@ scripts/lint.sh   # golangci-lint v2.15.0
 
 ## Docs & agent skills
 
-When `github.com/fletchhq/domains` is in a Fletch app's `go.mod`, `fletch ax sync` and `fletch docs` automatically discover and sync its `docs/` and `skills/`.
+When `fletch.page/domains` is in a Fletch app's `go.mod`, `fletch ax sync` and `fletch docs` automatically discover and sync its `docs/` and `skills/`.
 
 ## License
 

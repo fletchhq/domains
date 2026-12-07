@@ -1,36 +1,36 @@
-module github.com/fletchhq/domains/examples/multisite
+module fletch.page/domains/examples/multisite
 
 go 1.27
 
 require (
-	github.com/fletchhq/domains v0.1.0
-	github.com/fletchhq/fletch v0.3.0
-	github.com/fletchhq/fletch/assets v0.3.0
-	github.com/fletchhq/fletch/auth v0.3.0
-	github.com/fletchhq/fletch/auth/rbac v0.3.0
-	github.com/fletchhq/fletch/crest v0.3.0
-	github.com/fletchhq/fletch/router v0.3.0
-	github.com/fletchhq/sight v0.0.0-20261205130500-4b2fa21bc27f
+	fletch.page v0.5.0
+	fletch.page/assets v0.5.0
+	fletch.page/auth v0.5.0
+	fletch.page/auth/rbac v0.5.0
+	fletch.page/crest v0.5.0
+	fletch.page/domains v0.2.0
+	fletch.page/router v0.5.0
+	fletch.page/sight v0.4.0
 )
 
 require (
+	fletch.page/alpine v0.5.0 // indirect
+	fletch.page/audit v0.5.0 // indirect
+	fletch.page/ax v0.5.0 // indirect
+	fletch.page/cache v0.5.0 // indirect
+	fletch.page/cli v0.5.0 // indirect
+	fletch.page/config v0.5.0 // indirect
+	fletch.page/data v0.5.0 // indirect
+	fletch.page/httpengine v0.5.0 // indirect
+	fletch.page/images v0.5.0 // indirect
+	fletch.page/live v0.5.0 // indirect
+	fletch.page/mail v0.5.0 // indirect
+	fletch.page/nock v0.5.0 // indirect
+	fletch.page/pubsub v0.5.0 // indirect
+	fletch.page/quiver v0.5.0 // indirect
+	fletch.page/quiver/sqlite v0.5.0 // indirect
+	fletch.page/storage v0.5.0 // indirect
 	github.com/coder/websocket v1.8.15 // indirect
-	github.com/fletchhq/fletch/alpine v0.3.0 // indirect
-	github.com/fletchhq/fletch/audit v0.3.0 // indirect
-	github.com/fletchhq/fletch/ax v0.3.0 // indirect
-	github.com/fletchhq/fletch/cache v0.3.0 // indirect
-	github.com/fletchhq/fletch/cli v0.3.0 // indirect
-	github.com/fletchhq/fletch/config v0.3.0 // indirect
-	github.com/fletchhq/fletch/data v0.3.0 // indirect
-	github.com/fletchhq/fletch/httpengine v0.3.0 // indirect
-	github.com/fletchhq/fletch/images v0.3.0 // indirect
-	github.com/fletchhq/fletch/live v0.3.0 // indirect
-	github.com/fletchhq/fletch/mail v0.3.0 // indirect
-	github.com/fletchhq/fletch/nock v0.3.0 // indirect
-	github.com/fletchhq/fletch/pubsub v0.3.0 // indirect
-	github.com/fletchhq/fletch/quiver v0.3.0 // indirect
-	github.com/fletchhq/fletch/quiver/sqlite v0.3.0 // indirect
-	github.com/fletchhq/fletch/storage v0.3.0 // indirect
 	golang.org/x/crypto v0.59.0 // indirect
 	golang.org/x/image v0.48.0 // indirect
 	golang.org/x/net v0.63.0 // indirect
@@ -39,4 +39,4 @@ require (
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 )
 
-replace github.com/fletchhq/domains => ../..
+replace fletch.page/domains => ../..

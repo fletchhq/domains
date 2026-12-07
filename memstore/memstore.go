@@ -9,7 +9,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/fletchhq/domains"
+	"fletch.page/domains"
 )
 
 // Store holds domains in a map keyed by host. It is safe for concurrent

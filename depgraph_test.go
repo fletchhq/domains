@@ -54,10 +54,10 @@ func deps(t *testing.T, withTests bool) []listedPkg {
 // tests also use dns/dnsmessage) and the golang.org/x/text packages idna
 // needs. The module graph of x/net itself is not checked.
 func TestDomainsNeedsOnlyXNet(t *testing.T) {
-	const self = "github.com/fletchhq/domains"
+	const self = "fletch.page/domains"
 	allowed := []string{self, "golang.org/x/net", "golang.org/x/text"}
 	for _, m := range strings.Fields(goOut(t, "list", "-m", "-f", "{{.Path}}", "all")) {
-		if strings.HasPrefix(m, "github.com/fletchhq/") && m != self {
+		if (m == "fletch.page" || strings.HasPrefix(m, "fletch.page/")) && m != self {
 			t.Errorf("%s requires %s", self, m)
 		}
 	}

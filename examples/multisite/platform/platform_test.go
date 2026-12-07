@@ -12,10 +12,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/fletchhq/domains"
-	"github.com/fletchhq/domains/examples/multisite/platform"
-	"github.com/fletchhq/domains/memstore"
-	"github.com/fletchhq/fletch/auth/handoff"
+	"fletch.page/auth/handoff"
+	"fletch.page/domains"
+	"fletch.page/domains/examples/multisite/platform"
+	"fletch.page/domains/memstore"
 )
 
 const askToken = "test-ask-token"

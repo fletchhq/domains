@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/fletchhq/domains"
+	"fletch.page/domains"
 )
 
 // StoreWriter is a store that can also save.

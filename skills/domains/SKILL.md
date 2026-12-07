@@ -1,15 +1,15 @@
 ---
 name: domains
-description: "Use when adding customer-owned custom domains, verifying their DNS, or wiring on-demand TLS with github.com/fletchhq/domains."
+description: "Use when adding customer-owned custom domains, verifying their DNS, or wiring on-demand TLS with fletch.page/domains."
 ---
 
 # Domains
 
-Read when a change attaches customer domains at runtime or touches `github.com/fletchhq/domains`. Full guide: `docs/domains.md`.
+Read when a change attaches customer domains at runtime or touches `fletch.page/domains`. Full guide: `docs/domains.md`.
 
 ## Rules
 
-- Standalone module: `go get github.com/fletchhq/domains`. It needs only `golang.org/x/net`; do not add a Fletch dependency.
+- Standalone module: `go get fletch.page/domains`. It needs only `golang.org/x/net`; do not add a Fletch dependency.
 - Pass every user-typed host through `domains.Normalize`. Never compare raw input.
 - Implement `domains.Store` (and `Writer` for jobs) over the app's database; check it with `domainstest`. Use `memstore` in tests.
 - Serve with `domains.NewResolver(store)` and `resolver.Middleware()`; read the domain downstream with `domains.FromContext(ctx)`. Only `active` and `degraded` domains serve.

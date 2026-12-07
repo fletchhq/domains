@@ -26,15 +26,15 @@ import (
 	"strings"
 	"time"
 
-	"github.com/fletchhq/domains"
-	"github.com/fletchhq/fletch"
-	"github.com/fletchhq/fletch/assets"
-	"github.com/fletchhq/fletch/auth"
-	"github.com/fletchhq/fletch/auth/handoff"
-	"github.com/fletchhq/fletch/auth/rbac"
-	"github.com/fletchhq/fletch/crest"
-	"github.com/fletchhq/fletch/router"
-	"github.com/fletchhq/sight"
+	"fletch.page"
+	"fletch.page/assets"
+	"fletch.page/auth"
+	"fletch.page/auth/handoff"
+	"fletch.page/auth/rbac"
+	"fletch.page/crest"
+	"fletch.page/domains"
+	"fletch.page/router"
+	"fletch.page/sight"
 )
 
 // The hosts the platform serves itself.

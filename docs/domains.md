@@ -1,11 +1,11 @@
 # Domains
 
-`github.com/fletchhq/domains` serves customer-owned domains attached at runtime: lookup, DNS ownership and routing verification, a lifecycle state machine, and an on-demand TLS ask endpoint. It is a standalone module with no framework dependency; outside the standard library it needs only `golang.org/x/net` (and the `x/text` packages `idna` uses). It works with any `net/http` router. Host routing itself (`r.Host("{site}.platform.com")`) belongs to Fletch's `router`.
+`fletch.page/domains` serves customer-owned domains attached at runtime: lookup, DNS ownership and routing verification, a lifecycle state machine, and an on-demand TLS ask endpoint. It is a standalone module with no framework dependency; outside the standard library it needs only `golang.org/x/net` (and the `x/text` packages `idna` uses). It works with any `net/http` router. Host routing itself (`r.Host("{site}.platform.com")`) belongs to Fletch's `router`.
 
 ```go
 import (
-	"github.com/fletchhq/domains"
-	"github.com/fletchhq/domains/memstore"
+	"fletch.page/domains"
+	"fletch.page/domains/memstore"
 )
 ```
 
