@@ -98,12 +98,28 @@ func (v *Verifier) Verify(ctx context.Context, d Domain) Result {
 	return res
 }
 
-func (v *Verifier) owned(ctx context.Context, d Domain, res *Result) bool {
+// OwnershipTXT returns the DNS name and raw token to publish. It requires
+// a normalized, claimable host and a nonblank token.
+func (v *Verifier) OwnershipTXT(d Domain) (name, value string, err error) {
+	if host, _, err := Normalize(d.Host); err != nil || host != d.Host {
+		return "", "", ErrInvalidHost
+	}
+	if strings.TrimSpace(d.Token) == "" {
+		return "", "", errors.New("domains: missing ownership token")
+	}
+	return v.ownershipName(d.Host), d.Token, nil
+}
+
+func (v *Verifier) ownershipName(host string) string {
 	label := v.TXTLabel
 	if label == "" {
 		label = "_fletch-verify"
 	}
-	name := label + "." + d.Host
+	return label + "." + host
+}
+
+func (v *Verifier) owned(ctx context.Context, d Domain, res *Result) bool {
+	name := v.ownershipName(d.Host)
 	if d.Token == "" {
 		res.Problems = append(res.Problems, Problem{ProblemTXTMissing, "the domain has no ownership token"})
 		return false

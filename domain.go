@@ -58,6 +58,27 @@ type Domain struct {
 	LastProblem string
 }
 
+// NewClaim normalizes input and prepares a pending domain with a fresh token.
+// It rejects blank tenant IDs and zero timestamps. The caller must exclude
+// platform zones and reserve the host atomically in its store.
+func NewClaim(input, tenantID string, now time.Time) (Domain, error) {
+	host, apex, err := Normalize(input)
+	if err != nil {
+		return Domain{}, err
+	}
+	if strings.TrimSpace(tenantID) == "" || now.IsZero() {
+		return Domain{}, errors.New("domains: claim requires a tenant ID and creation time")
+	}
+	token, err := GenerateToken()
+	if err != nil {
+		return Domain{}, err
+	}
+	return Domain{
+		Host: host, Apex: apex, TenantID: tenantID,
+		State: StatePendingDNS, Token: token, CreatedAt: now,
+	}, nil
+}
+
 // Serving reports whether requests for the domain are served.
 func (d Domain) Serving() bool { return d.State == StateActive || d.State == StateDegraded }
 

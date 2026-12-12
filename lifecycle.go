@@ -14,7 +14,7 @@ import (
 //	degraded    --(routed)-----------> active
 //	degraded    --(DegradedGrace)----> suspended
 //	suspended   --(owned && routed)--> verified
-//	pending_dns --(PendingExpiry)----> expired: delete the row
+//	pending_dns --(failed check at or after PendingExpiry)--> expired
 //
 // Ownership is checked only when a domain is claimed or re-claimed
 // (pending_dns and suspended); rechecks of active and degraded domains
@@ -83,9 +83,15 @@ func firstProblem(r Result) string {
 	return r.Problems[0].Code
 }
 
+// PendingExpired reports whether a pending domain with a known creation time
+// has reached PendingExpiry (default 14 days). A successful claim still wins.
+func (l Lifecycle) PendingExpired(d Domain, now time.Time) bool {
+	return d.State == StatePendingDNS && !d.CreatedAt.IsZero() && now.Sub(d.CreatedAt) >= l.expiry()
+}
+
 // Claimed applies a Verify result to a pending_dns or suspended domain: it
 // becomes verified when it is owned and routed. A pending_dns domain that
-// is not, and is older than PendingExpiry, is reported Expired.
+// fails the check at or after PendingExpiry is reported Expired.
 func (l Lifecycle) Claimed(d Domain, r Result, now time.Time) (Outcome, error) {
 	if d.State != StatePendingDNS && d.State != StateSuspended {
 		return Outcome{Domain: d}, invalid("claim", d)
@@ -97,8 +103,7 @@ func (l Lifecycle) Claimed(d Domain, r Result, now time.Time) (Outcome, error) {
 		return Outcome{Domain: d, Changed: true}, nil
 	}
 	d.LastProblem = firstProblem(r)
-	expired := d.State == StatePendingDNS && !d.CreatedAt.IsZero() && now.Sub(d.CreatedAt) >= l.expiry()
-	return Outcome{Domain: d, Expired: expired}, nil
+	return Outcome{Domain: d, Expired: l.PendingExpired(d, now)}, nil
 }
 
 // HTTPSReady applies an HTTPS probe result to a verified domain: it becomes
